@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx-fleet-test
+
+spec:
+
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: nginx-fleet-test
+
+  template:
+
+    metadata:
+      labels:
+        app: nginx-fleet-test
+
+    spec:
+
+      containers:
+
+      - name: nginx
+
+        image: nginx:latest
+
+        ports:
+        - containerPort: 80
